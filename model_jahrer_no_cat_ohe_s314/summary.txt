@@ -1,0 +1,8 @@
+feature_set=no_cat_ohe
+model=jahrer
+features=61
+fixed_positive_rate=0.08
+fixed_oof_f1=0.10305736860185503
+best_threshold_f1=0.10554988083077939
+best_threshold=0.5890425443649292
+not_submitted=true

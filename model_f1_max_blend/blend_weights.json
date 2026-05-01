@@ -1,0 +1,17 @@
+{
+  "metrics": {
+    "f1": 0.12064965197215738,
+    "threshold": 0.8920592255679121,
+    "positive_rate": 0.10148,
+    "auc": 0.6237835028983035,
+    "ap": 0.06464942260733039
+  },
+  "weights": {
+    "model_jahrer_blend": 0.8294569583847766,
+    "model_jahrer_nn_s2026": 0.1585675996873279,
+    "model_jahrer_nn_strong": 0.00456402934460691,
+    "model_jahrer_nn_fe": 0.007411412583288498
+  },
+  "threshold": 0.8920592255679121,
+  "rank_normalized": true
+}

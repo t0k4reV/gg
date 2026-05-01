@@ -1,0 +1,18 @@
+{
+  "competition": "3-2-26",
+  "not_submitted": false,
+  "submitted_at": "2026-05-01 10:53:09.803000",
+  "submission_status": "COMPLETE",
+  "public_score": 0.10821,
+  "positive_count": 4000,
+  "positive_rate": 0.08,
+  "weights": {
+    "model_jahrer_blend": 0.92,
+    "model_f1_max_blend": 0.08
+  },
+  "oof_f1_at_4000": 0.11989007214015802,
+  "base_oof_f1_at_4000": 0.11920302301614566,
+  "oof_auc": 0.6222251580866945,
+  "oof_ap": 0.06457138877571497,
+  "diff_vs_current_best_rows": 14
+}

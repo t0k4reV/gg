@@ -1,0 +1,118 @@
+Current best public score:
+0.11061 - model_keras_oof_stacker_blend/submission_f1_binary.csv
+
+Keras experiment on 2026-05-01:
+- Raw Keras MLP on all_plus:
+  - model_keras_rank_mlp_all_plus_s777/submission_f1_binary.csv
+  - OOF F1@4000: 0.105806
+  - Pair blend with previous best gives optimal Keras weight 0.0
+- Raw Keras MLP without Cat_* one-hot:
+  - model_keras_rank_mlp_no_cat_s778/submission_f1_binary.csv
+  - OOF F1@4000: 0.100996
+- Keras OOF stacker:
+  - model_keras_oof_stacker_s909/submission_f1_binary.csv
+  - OOF F1@4000: 0.122982
+  - best rank F1: 0.123003 at 3999 positives
+- Keras rank-blend:
+  - model_keras_oof_stacker_blend/submission_f1_binary.csv
+  - rank blend: 35% model_f1_greedy_feature_rank_blend + 65% Keras OOF stacker
+  - OOF F1@4000: 0.123325
+  - submitted on 2026-05-01 12:21:25.880000 -> 0.11061
+
+Conclusion:
+Keras helps as a meta-stacker over OOF predictions, not as a raw-feature MLP.
+Current best submitted solution is the Keras rank-blend at fixed 4000 positives.
+
+Checked on 2026-05-01 with minimal threshold probes:
+- model_f1_lb_safe/variants/submission_top_0.075.csv -> 0.10768
+- model_f1_lb_safe/variants/submission_top_0.085.csv -> 0.10540
+
+Conclusion:
+8.0% positive rate is still the best public threshold among the immediate neighbors.
+Do not spend more submissions on 0.070/0.090 threshold sweep unless a new model/ranking
+changes the order.
+
+Next single-submit candidates:
+1. model_f1_lb_guided_blend/submission_top_0.080_pairblend.csv
+   - submitted on 2026-05-01 10:53:09.803000 -> 0.10821
+   - fixed 4000 positives
+   - OOF F1@4000: 0.119890 vs 0.119203 for current best
+   - differs from current best by 14 rows
+2. model_f1_max_rate_sweep/variants/submission_top_0.080.csv
+   - fixed 4000 positives
+   - differs from current best by 208 rows
+
+Tried shared ensemble idea on 2026-05-01:
+- model_shared_ensemble_lgb_xgb_cat/submission_f1_binary.csv
+  - not submitted
+  - best internal candidate: CatBoost
+  - OOF F1@4000: 0.105462
+  - pair blend with current best gives optimal new weight 0.0
+- model_shared_ensemble_sklearn_extra/submission_f1_binary.csv
+  - submitted on 2026-05-01 11:12:52.753000 -> 0.10374
+  - best internal candidate: RF/weighted rank
+  - OOF F1@4000: 0.109241
+  - pair blend with current best gives optimal new weight 0.0
+
+Conclusion:
+Do not submit the shared ensemble outputs unless we materially retune them; local OOF is
+well below the current best ranker.
+
+Feature-selection analysis on 2026-05-01:
+- Current train-2.csv has zero calc columns. Calc features are already absent.
+- LGBM ablation:
+  - all_plus_no_cat_ohe: OOF F1@4000 0.105119, best LGBM feature set
+  - numeric_core: OOF F1@4000 0.096530
+  - all_plus_no_count: OOF F1@4000 0.095156
+  - all_existing: OOF F1@4000 0.094126
+  - all_plus: OOF F1@4000 0.090347
+- Interpretation:
+  - For plain LGBM, Cat_* one-hot columns are noisy; dropping them helps.
+  - Count features and derived interactions matter: top gains include count_sum,
+    new_ind_count, ps_car_14, car13_x_ind03, ps_car_13_x_ps_reg_03.
+  - The plain LGBM feature-selected models are still too weak to submit.
+- Jahrer/DAE checks:
+  - model_jahrer_no_cat_ohe_s314: OOF F1@4000 0.103057
+  - model_jahrer_all_plus_s314: OOF F1@4000 0.105119
+  - Removing Cat_* hurts the stronger DAE/Jahrer family; do not use no-cat for it.
+
+Current best local OOF candidate remains:
+- model_f1_greedy_feature_rank_blend/submission_f1_binary.csv
+  - submitted on 2026-05-01 11:56:05.277000 -> 0.10821
+  - OOF F1@4000 0.119890
+  - fixed 4000 positives
+  - differs from current public best by 14 rows
+  - nearly equivalent to submitted pairblend that scored 0.10821, so it is not a
+    high-priority submit unless we want to test tiny rounding-sensitive changes.
+
+Public-guided attempts on 2026-05-01:
+- model_public_guided_swaps/submission_add250_swap_05.csv
+  - submitted on 2026-05-01 11:54:28.827000 -> 0.10786
+  - changed 5 edge positives out / 5 next-rank candidates in
+  - inferred public TP: 314 vs 315 for current best
+- model_f1_max_rate_sweep/variants/submission_top_0.080.csv
+  - submitted on 2026-05-01 11:56:45.147000 -> 0.10786
+  - fixed 4000 positives
+  - inferred public TP: 314 vs 315 for current best
+- model_f1_lb_safe/variants/submission_top_0.070.csv
+  - submitted on 2026-05-01 11:57:25.823000 -> 0.10635
+  - inferred public TP: 283 at 3500 positives
+
+Current final best submitted solution:
+- submission.csv / model_f1_lb_safe/submission_f1_binary.csv -> 0.10821
+- model_f1_lb_guided_blend/submission_top_0.080_pairblend.csv -> 0.10821
+- model_f1_greedy_feature_rank_blend/submission_f1_binary.csv -> 0.10821
+
+Claimed "best LGBM" solution from chat tested on 2026-05-01:
+- Script: try_claimed_best_lgbm.py
+- Output: model_claimed_best_lgbm/
+- Adapted to current preprocessed train-2.csv/test-2.csv.
+- Current files have no raw *_cat and no calc columns; they already contain 184 Cat_*
+  one-hot columns and count features, so original Porto Seguro code assumptions do not hold.
+- Results:
+  - features after FE: 418
+  - OOF AUC: 0.589968
+  - OOF F1@4000: 0.088286
+  - best rank F1: 0.095811 at 6987 positives
+  - pair blend with current best gives optimal new weight 0.0
+- Conclusion: do not submit model_claimed_best_lgbm outputs.

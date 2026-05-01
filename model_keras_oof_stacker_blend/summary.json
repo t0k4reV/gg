@@ -1,0 +1,20 @@
+{
+  "blend": "rank blend of model_f1_greedy_feature_rank_blend and model_keras_oof_stacker_s909",
+  "keras_stacker_weight": 0.65,
+  "base_weight": 0.35,
+  "fixed_positive_count": 4000,
+  "metrics": {
+    "fixed_f1": 0.12332531776021985,
+    "best_rank": [
+      0.12364130434782566,
+      4066,
+      0.08132
+    ],
+    "auc": 0.6268109811771468,
+    "ap": 0.06539939002034349
+  },
+  "not_submitted": false,
+  "submitted_on": "2026-05-01 12:21:25.880000",
+  "public_score": 0.11061,
+  "kaggle_message": "keras oof stacker rank blend w0.65 top4000"
+}

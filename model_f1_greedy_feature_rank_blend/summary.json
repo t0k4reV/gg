@@ -1,0 +1,15 @@
+{
+  "selected": {
+    "model_jahrer_blend": 0.93,
+    "model_f1_max_blend": 0.06999999999999999
+  },
+  "metrics": {
+    "f1_at_4000": 0.11989007214015802,
+    "auc": 0.6222055580205476,
+    "ap": 0.06456629509753885,
+    "diff_vs_current_best_rows": 14,
+    "test_positive_count": 4000
+  },
+  "not_submitted": true,
+  "note": "Greedy fixed-4000 rank blend over existing OOF models."
+}
